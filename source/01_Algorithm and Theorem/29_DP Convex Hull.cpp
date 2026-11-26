@@ -25,7 +25,7 @@ struct MonotonicCHT {
   bool redundant(const CHTLine& a, const CHTLine& b,
                  const CHTLine& c) const {
     return ((i128)b.b - a.b) * ((i128)b.m - c.m)
-        >= ((i128)c.b - b.b) * ((i128)a.m - b.m);
+           >= ((i128)c.b - b.b) * ((i128)a.m - b.m);
   }
 
   void add_line(ll m, ll b) {
@@ -110,14 +110,12 @@ struct LiChaoMin {
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-
   char mode;
   int n;
   cin >> mode >> n;
   vector<ll> a(n + 1), b(n + 1), dp(n + 1, 0);
   for(int i = 1; i <= n; i++) cin >> a[i];
   for(int i = 1; i <= n; i++) cin >> b[i];
-
   if(mode == 'M') {
     MonotonicCHT cht;
     cht.add_line(b[1], dp[1]);
@@ -134,10 +132,8 @@ int main() {
       dp[i] = cht.query(a[i]);
       cht.add_line(b[i], dp[i]);
     }
-  } else {
+  } else
     return 0;
-  }
-
   cout << dp[n] << '\n';
   return 0;
 }

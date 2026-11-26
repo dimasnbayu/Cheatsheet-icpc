@@ -30,24 +30,22 @@ struct Hungarian {
         int i0 = p[j0], j1 = 0;
         ll delta = INF;
         for(int j = 1; j <= n; j++) if(!used[j]) {
-          ll cur = cost[i0][j] - u[i0] - v[j];
-          if(cur < minv[j]) minv[j] = cur, way[j] = j0;
-          if(minv[j] < delta) delta = minv[j], j1 = j;
-        }
+            ll cur = cost[i0][j] - u[i0] - v[j];
+            if(cur < minv[j]) minv[j] = cur, way[j] = j0;
+            if(minv[j] < delta) delta = minv[j], j1 = j;
+          }
         for(int j = 0; j <= n; j++) {
           if(used[j]) u[p[j]] += delta, v[j] -= delta;
           else minv[j] -= delta;
         }
         j0 = j1;
       } while(p[j0] != 0);
-
       do {
         int j1 = way[j0];
         p[j0] = p[j1];
         j0 = j1;
       } while(j0 != 0);
     }
-
     vector<int> assignment(n + 1, 0);
     for(int j = 1; j <= n; j++) assignment[p[j]] = j;
     ll totalCost = 0;
@@ -60,13 +58,11 @@ struct Hungarian {
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-
   int n;
   cin >> n;
   vector<vector<ll>> cost(n + 1, vector<ll>(n + 1));
   for(int i = 1; i <= n; i++)
     for(int j = 1; j <= n; j++) cin >> cost[i][j];
-
   Hungarian hungarian(move(cost));
   auto [minimumCost, assignment] = hungarian.solve();
   cout << minimumCost << '\n';

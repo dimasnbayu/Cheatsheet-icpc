@@ -38,7 +38,6 @@ struct KuhnMatcher {
     fill(matchRight.begin(), matchRight.end(), 0);
     fill(seen.begin(), seen.end(), 0);
     timer = 0;
-
     int matching = 0;
     for(int u = 1; u <= nLeft; u++) {
       ++timer;
@@ -54,7 +53,6 @@ struct KuhnMatcher {
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-
   int nLeft, nRight, m;
   cin >> nLeft >> nRight >> m;
   KuhnMatcher matcher(nLeft, nRight);
@@ -63,7 +61,6 @@ int main() {
     cin >> u >> v;
     matcher.add_edge(u, v);
   }
-
   cout << matcher.maximum_matching() << '\n';
   for(int u = 1; u <= nLeft; u++)
     if(matcher.matchLeft[u] != 0)

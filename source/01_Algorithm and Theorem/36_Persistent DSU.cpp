@@ -107,7 +107,6 @@ struct PersistentDSU {
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-
   int n, q;
   cin >> n >> q;
   PersistentDSU dsu(n);
@@ -122,9 +121,8 @@ int main() {
       int v;
       cin >> v;
       cout << (dsu.same(ver, u, v) ? "YES" : "NO") << '\n';
-    } else if(type == 3) {
+    } else if(type == 3)
       cout << dsu.component_size(ver, u) << '\n';
-    }
   }
   return 0;
 }
